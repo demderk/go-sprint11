@@ -2,9 +2,13 @@ name: build-test-delete
 
 on:
     push:
-        branches: ["master, develop"]
+        branches: 
+            - master
+            - develop
     pull_request:
-        branches: ["master, develop"]
+        branches:
+            - master
+            - develop
     workflow_dispatch:
 
 jobs:
@@ -14,13 +18,12 @@ jobs:
         
         steps:
         - uses: actions/checkout@v4
-        - uses: actions/setup-go@v4
 
         - name: Build
-          run: go build -v ./...
+          run: go build -buildvcs=false -v ./...
 
         - name: Run Unit Tests
-          run: GOOS=linux GOARCH=amd64 go test -race -v ./..
+          run: GOOS=linux GOARCH=amd64 go test -buildvcs=false -race -v ./...
         
         - name: go vet
           run: |
