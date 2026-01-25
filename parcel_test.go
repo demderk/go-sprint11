@@ -18,6 +18,8 @@ var (
 	randRange = rand.New(randSource)
 )
 
+// Это обновление в коде, которое потрогает гитхаб
+
 // getTestParcel возвращает тестовую посылку
 func getTestParcel() Parcel {
 	return Parcel{
